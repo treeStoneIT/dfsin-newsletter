@@ -1,34 +1,158 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source(none);
 
-p{
+@source "./**/*.html";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --color-brand-50: #f2faf6;
+  --color-brand-100: #e6f4ee;
+  --color-brand-200: #bfe4d4;
+  --color-brand-300: #99d3ba;
+  --color-brand-400: #4db286;
+  --color-brand-500: #009152;
+  --color-brand-600: #00834a;
+  --color-brand-700: #005731;
+  --color-brand-800: #004125;
+  --color-brand-900: #002c19;
+
+  /* Preserve the exact Tailwind v2 palette used by the archive. */
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-green-50: #ecfdf5;
+  --color-green-100: #d1fae5;
+  --color-green-600: #059669;
+  --color-green-700: #047857;
+  --color-green-900: #064e3b;
+  --color-red-50: #fef2f2;
+  --color-red-100: #fee2e2;
+  --color-red-200: #fecaca;
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
+  --color-yellow-50: #fffbeb;
+  --color-yellow-200: #fde68a;
+  --color-yellow-300: #fcd34d;
+  --color-yellow-400: #fbbf24;
+  --color-indigo-50: #eef2ff;
+  --color-indigo-200: #c7d2fe;
+  --color-indigo-600: #4f46e5;
+
+  /* The original theme aliased Tailwind's blue scale to sky. */
+  --color-blue-600: #0284c7;
+  --color-blue-700: #0369a1;
+  --color-blue-900: #0c4a6e;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 10px 10px -5px rgb(0 0 0 / 0.04);
+}
+
+@utility bg-gradient-b-brand-white {
+  background-image: linear-gradient(to bottom, var(--color-brand-500), #fff);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    border-color: #e5e7eb;
+  }
+
+  p {
     @apply mb-2;
-}
+  }
 
-ul li{
+  ul li {
     @apply mb-1;
+  }
+
+  td,
+  th {
+    padding: 1px;
+  }
 }
 
-.wrapper{
-    width: 1024px;
+/* Tailwind v2 applied vertical spacing to following children; preserve that
+   behavior so existing newsletter pagination does not shift. */
+.space-y-1 > :not([hidden]),
+.space-y-2 > :not([hidden]),
+.space-y-3 > :not([hidden]),
+.space-y-4 > :not([hidden]),
+.space-y-6 > :not([hidden]) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.space-y-1 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.25rem;
+}
+
+.space-y-2 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.5rem;
+}
+
+.space-y-3 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.75rem;
+}
+
+.space-y-4 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 1rem;
+}
+
+.space-y-6 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 1.5rem;
+}
+
+.space-x-2 > :not([hidden]) {
+  margin-right: 0;
+  margin-left: 0;
+}
+
+.space-x-2 > :not([hidden]) ~ :not([hidden]) {
+  margin-left: 0.5rem;
+}
+
+/* Tailwind v2 interpolated gradients in sRGB rather than oklab. */
+.bg-gradient-to-b {
+  --tw-gradient-position: to bottom;
+}
+
+.bg-gradient-to-br {
+  --tw-gradient-position: to bottom right;
+}
+
+.wrapper {
+  width: 1024px;
 }
 
 @media print {
-    .print-page {page-break-after: always;}
-    .italic {
-        font-family: Helvetica, Arial, sans-serif;
-    }
+  .print-page {
+    page-break-after: always;
+  }
 
-    .print-max-h-screen {
-        max-height: 100vh;
-    }
+  .italic {
+    font-family: Helvetica, Arial, sans-serif;
+  }
 
-    .print-h-fill {
-        height: 9.8in;
-    }
+  .print-max-h-screen {
+    max-height: 100vh;
+  }
+
+  .print-h-fill {
+    height: 9.8in;
+  }
 }
 
 @page {
-    margin: 0.5cm;
+  margin: 0.5cm;
 }

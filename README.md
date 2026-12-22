@@ -1,53 +1,43 @@
-# Tailwind CSS Playground
+# DFSIN Newsletter
 
-A simple starter project for playing around with Tailwind in a proper PostCSS environment.
+Static HTML archive and publishing workspace for **The OC Voice** newsletter.
 
-To get started:
+## Requirements
 
-1. Clone the repository:
+- Node.js 20.19 or newer
+- npm
 
-    ```bash
-    git clone https://github.com/tailwindcss/playground.git tailwindcss-playground
-
-    cd tailwindcss-playground
-    ```
-
-2. Install the dependencies:
-
-    ```bash
-    # Using npm
-    npm install
-
-    # Using Yarn
-    yarn
-    ```
-
-3. Start the development server:
-
-    ```bash
-    # Using npm
-    npm run serve
-
-    # Using Yarn
-    yarn run serve
-    ```
-
-    Now you should be able to see the project running at localhost:8080.
-
-4. Open `public/index.html` in your editor and start experimenting!
-
-## Building for production
-
-Even though this isn't necessarily a starter kit for a proper project, we've included an example of setting up both [Purgecss](https://www.purgecss.com/) and [cssnano](https://cssnano.co/) to optimize your CSS for production.
-
-To build an optimized version of your CSS, simply run:
+## Develop
 
 ```bash
-# Using npm
-npm run production
-
-# Using Yarn
-yarn run production
+npm install
+npm start
 ```
 
-After that's done, check out `./public/build/tailwind.css` to see the optimized output.
+The site is served at `http://127.0.0.1:8080`. Newsletter files live in `public/`, for example `http://127.0.0.1:8080/2026/12-dec.html`.
+
+`npm start` watches the HTML files and rebuilds `public/build/tailwind.css` as classes change.
+
+## Production CSS
+
+```bash
+npm run production
+```
+
+The compiled stylesheet is committed at `public/build/tailwind.css` so the static archive can be deployed without a Node build step.
+
+Tailwind CSS v4 is configured in `public/tailwind.css`. The brand palette, legacy blue aliases, print rules, and the newsletter-specific gradient live there.
+
+## Export a PDF
+
+Start the local server first, then pass a newsletter path relative to `public/`:
+
+```bash
+npm run pdf -- 2026/12-dec.html
+```
+
+The PDF is written to `screenshots/12-dec.pdf`. Pass an output path as the second argument and optional page ranges as the third:
+
+```bash
+npm run pdf -- 2026/12-dec.html screenshots/december-2026.pdf 1-3
+```
